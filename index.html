@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - CryptoMine Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-dark: #0A0E17;
+            --primary-blue: #131A29;
+            --accent-blue: #FF3CAC;
+            --accent-light: #784BA0;
+            --text-light: #FFFFFF;
+            --text-gray: #B0B7C3;
+            --gradient-bg: linear-gradient(135deg, #0A0E17 0%, #131A29 100%);
+            --card-bg: rgba(19, 26, 41, 0.7);
+            --rainbow: linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5, #43CBFF);
+        }
+
+        body {
+            background: var(--gradient-bg);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 60, 172, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .logo i {
+            background: var(--rainbow);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .back-btn {
+            background: var(--rainbow);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .back-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #43CBFF, #2B86C5, #784BA0, #FF3CAC);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .back-btn:hover:before {
+            width: 100%;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 60, 172, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: var(--rainbow);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: fadeIn 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .bonus-badge {
+            display: inline-block;
+            background: var(--rainbow);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 4px 15px rgba(255, 60, 172, 0.4);
+        }
+
+        /* Deposit Section */
+        .deposit-section {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 60, 172, 0.2);
+            backdrop-filter: blur(10px);
+            animation: slideUp 0.8s ease;
+        }
+
+        .deposit-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            background: var(--rainbow);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .wallet-address {
+            background: rgba(10, 14, 23, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border: 1px solid rgba(255, 60, 172, 0.3);
+        }
+
+        .wallet-address p {
+            margin-bottom: 10px;
+            color: var(--text-gray);
+        }
+
+        .address-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(19, 26, 41, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px dashed #FF3CAC;
+        }
+
+        .address {
+            font-family: monospace;
+            font-size: 1.1rem;
+            word-break: break-all;
+            color: var(--text-light);
+        }
+
+        .copy-btn {
+            background: var(--rainbow);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .copy-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #43CBFF, #2B86C5, #784BA0, #FF3CAC);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .copy-btn:hover:before {
+            width: 100%;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Steps Section */
+        .steps-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 60, 172, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 60px;
+            height: 60px;
+            background: var(--rainbow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: var(--rainbow);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .step-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .step-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* Support Section */
+        .support-section {
+            text-align: center;
+            padding: 40px 0;
+            background: var(--card-bg);
+            border-radius: 15px;
+            margin: 50px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 60, 172, 0.2);
+        }
+
+        .support-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            background: var(--rainbow);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .support-section p {
+            max-width: 600px;
+            margin: 0 auto 25px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .telegram-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--rainbow);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .telegram-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #43CBFF, #2B86C5, #784BA0, #FF3CAC);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .telegram-btn:hover:before {
+            width: 100%;
+        }
+
+        .telegram-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 60, 172, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(255, 60, 172, 0.3);
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 60, 172, 0.1);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .floating-1 {
+            top: 10%;
+            left: 5%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .floating-2 {
+            bottom: 20%;
+            right: 5%;
+            animation: float 18s infinite ease-in-out;
+        }
+
+        .floating-3 {
+            top: 40%;
+            right: 10%;
+            animation: float 12s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .steps-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .address-box {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-element floating-1"></div>
+    <div class="floating-element floating-2"></div>
+    <div class="floating-element floating-3"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-server"></i>
+                <span>CryptoMine Pro</span>
+            </div>
+            <a href="https://crypto-mine-pro.vercel.app/" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Back to Main Site
+            </a>
+        </header>
+
+        <section class="hero">
+            <h1>Payment & Account Creation</h1>
+            <div class="bonus-badge">
+                <i class="fas fa-gift"></i> Automatic Account After Payment
+            </div>
+            <p>To use all CryptoMine Pro services, you must pay first. After payment confirmation, an account will be automatically created with all your account details.</p>
+        </section>
+
+        <section class="deposit-section">
+            <h2><i class="fas fa-wallet"></i> Send Your Payment</h2>
+            <p>When you complete the payment process, your account will be automatically created with all account information details.</p>
+            
+            <div class="wallet-address">
+                <p>Send your payment to the following wallet address:</p>
+                <div class="address-box">
+                    <div class="address">9PHnuwWcfBx9bCWvad78jRjK5oRyTxDBGB6USvVESXor</div>
+                    <button class="copy-btn" id="copyAddress">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </div>
+            </div>
+            
+            <p>After payment confirmation, your account will be automatically created and account details will be sent to you.</p>
+        </section>
+
+        <section class="steps-section">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-icon">
+                    <i class="fas fa-paper-plane"></i>
+                </div>
+                <h3>Send Funds</h3>
+                <p>Send your cryptocurrency to the wallet address provided above. Make sure to send the correct amount.</p>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Wait for Confirmation</h3>
+                <p>Wait for the transaction to be confirmed on the blockchain. This usually takes a few minutes.</p>
+            </div>
+            
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h3>Account Creation</h3>
+                <p>After confirmation, your account will be automatically created with all account information details.</p>
+            </div>
+        </section>
+
+        <section class="support-section">
+            <h2><i class="fas fa-headset"></i> Need Help?</h2>
+            <p>If you have any issues with the payment process or need assistance, our customer support team is available 24/7 on Telegram.</p>
+            <a href="https://t.me/CryptoEmperor5" class="telegram-btn" target="_blank">
+                <i class="fab fa-telegram"></i> Contact Support on Telegram
+            </a>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 CryptoMine Pro. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Copy wallet address functionality
+        document.getElementById('copyAddress').addEventListener('click', function() {
+            const address = '9PHnuwWcfBx9bCWvad78jRjK5oRyTxDBGB6USvVESXor';
+            navigator.clipboard.writeText(address).then(() => {
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                }, 2000);
+            });
+        });
+
+        // Add animation to step cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideUp 0.8s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.step-card').forEach(card => {
+            card.style.opacity = '0';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
