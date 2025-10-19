@@ -176,6 +176,27 @@
             color: var(--text-gray);
         }
 
+        .network-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            background: rgba(255, 60, 172, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid #FF3CAC;
+        }
+
+        .network-info i {
+            color: #FF3CAC;
+            font-size: 1.2rem;
+        }
+
+        .network-info span {
+            font-weight: 600;
+            color: #FF3CAC;
+        }
+
         .address-box {
             display: flex;
             justify-content: space-between;
@@ -468,15 +489,21 @@
             
             <div class="wallet-address">
                 <p>Send your payment to the following wallet address:</p>
+                
+                <div class="network-info">
+                    <i class="fas fa-network-wired"></i>
+                    <span>Network Type:</span> TRC20
+                </div>
+                
                 <div class="address-box">
-                    <div class="address">9PHnuwWcfBx9bCWvad78jRjK5oRyTxDBGB6USvVESXor</div>
+                    <div class="address">TLCdYWBeuM2tQfUww2mFTGzyqFttY2pSUw</div>
                     <button class="copy-btn" id="copyAddress">
                         <i class="fas fa-copy"></i> Copy
                     </button>
                 </div>
             </div>
             
-            <p>After payment confirmation, your account will be automatically created and account details will be sent to you.</p>
+            <p><strong>Important:</strong> Make sure to select <strong>TRC20 network</strong> when sending your payment to avoid any loss of funds.</p>
         </section>
 
         <section class="steps-section">
@@ -486,7 +513,7 @@
                     <i class="fas fa-paper-plane"></i>
                 </div>
                 <h3>Send Funds</h3>
-                <p>Send your cryptocurrency to the wallet address provided above. Make sure to send the correct amount.</p>
+                <p>Send your cryptocurrency to the wallet address provided above using <strong>TRC20 network</strong>. Make sure to send the correct amount.</p>
             </div>
             
             <div class="step-card">
@@ -495,7 +522,7 @@
                     <i class="fas fa-clock"></i>
                 </div>
                 <h3>Wait for Confirmation</h3>
-                <p>Wait for the transaction to be confirmed on the blockchain. This usually takes a few minutes.</p>
+                <p>Wait for the transaction to be confirmed on the TRC20 blockchain. This usually takes a few minutes.</p>
             </div>
             
             <div class="step-card">
@@ -524,7 +551,7 @@
     <script>
         // Copy wallet address functionality
         document.getElementById('copyAddress').addEventListener('click', function() {
-            const address = '9PHnuwWcfBx9bCWvad78jRjK5oRyTxDBGB6USvVESXor';
+            const address = 'TLCdYWBeuM2tQfUww2mFTGzyqFttY2pSUw';
             navigator.clipboard.writeText(address).then(() => {
                 const originalText = this.innerHTML;
                 this.innerHTML = '<i class="fas fa-check"></i> Copied!';
